@@ -1,131 +1,51 @@
-# 🏃‍♂️ BodyRun - Tu meta en segundos
+# BodyRun
 
-[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/es/docs/Web/HTML)
-[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/es/docs/Web/CSS)
-[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/es/docs/Web/JavaScript)
-[![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
-[![jQuery](https://img.shields.io/badge/jQuery-0769AD?style=for-the-badge&logo=jquery&logoColor=white)](https://jquery.com/)
+Aplicación web académica para explorar cálculos de IMC y estimaciones calóricas, con un perfil e historial guardados en el navegador.
 
-<p align="center">
-  <img src="img/BodyRun.png" alt="Logo BodyRun" width="300">
-</p>
+**HTML · CSS · JavaScript · Bootstrap · jQuery · IndexedDB**
 
-## 📋 Descripción del Proyecto
+## Qué incluye
 
-BodyRun es una aplicación web dedicada al bienestar y la nutrición, ofreciendo herramientas para el cálculo de IMC, planes de déficit calórico, superávit calórico y mantenimiento de peso. La aplicación está diseñada para ayudar a los usuarios a alcanzar sus metas de salud de manera informada y efectiva.
+- Calculadora de índice de masa corporal.
+- Calculadoras de déficit, superávit y mantenimiento calórico.
+- Registro e inicio de sesión de demostración.
+- Perfil e historial persistidos de forma local.
+- Interfaz adaptable y documentación para usuarios y desarrolladores.
 
-## ✨ Características Principales
+## Probar el proyecto
 
-- **🔢 Calculadora de IMC**: Determina tu índice de masa corporal y conoce tu estado de peso actual
-- **📉 Planificador de Déficit Calórico**: Calcula cuántas calorías necesitas para perder peso de forma saludable
-- **📈 Calculadora de Superávit Calórico**: Determina tu ingesta calórica para aumentar de peso y masa muscular
-- **📱 Interfaz Responsiva**: Diseño adaptable a diferentes dispositivos (móviles, tablets y ordenadores)
-- **💾 Almacenamiento Local**: Guarda tus datos y preferencias en tu dispositivo
-- **🔄 Seguimiento de Progreso**: Monitorea tus avances a lo largo del tiempo
-
-## 🖼️ Capturas de Pantalla
-
-<p align="center">
-  <img src="img/indice de masa corporal.webp" alt="Calculadora IMC" width="400">
-  <br>
-  <em>Calculadora de IMC interactiva</em>
-</p>
-
-<p align="center">
-  <img src="img/deficit calorico.jpg" alt="Déficit Calórico" width="400">
-  <br>
-  <em>Planificador de déficit calórico personalizado</em>
-</p>
-
-## 🛠️ Tecnologías Utilizadas
-
-- **Frontend**:
-  - HTML5 - Estructura semántica
-  - CSS3 (Bootstrap Framework) - Diseño responsivo
-  - JavaScript (jQuery) - Interactividad y cálculos
-- **Backend**:
-  - IndexedDB - Base de datos local en el navegador
-  - LocalStorage - Gestión de sesiones de usuario
-- **Recursos**:
-  - Fontello - Iconos personalizados
-  - Imágenes optimizadas (JPG, PNG, WebP)
-
-## 📁 Estructura del Proyecto
-
-```
-/
-├── css/                  # Archivos de estilo
-│   ├── bootstrap*.css    # Archivos de Bootstrap
-│   ├── fontello*.css     # Estilos de iconos
-│   ├── main.css          # Estilos principales
-│   ├── preloader.css     # Estilos del precargador
-│   └── login-register.css # Estilos para autenticación
-├── font/                 # Archivos de fuentes
-│   └── fontello.*        # Fuentes de iconos
-├── img/                  # Recursos de imágenes
-├── js/                   # Scripts JavaScript
-│   ├── bootstrap*.js      # Scripts de Bootstrap
-│   ├── database.js        # Gestión de base de datos local
-│   ├── food-database.js   # Base de datos de alimentos
-│   ├── auth.js            # Autenticación de usuarios
-│   ├── calculadoras.js    # Lógica de cálculos nutricionales
-│   ├── main.js            # Lógica principal
-│   └── preloader.js       # Funcionalidad de precarga
-├── docs/                  # Documentación
-│   ├── manual_usuario.md  # Manual para usuarios
-│   └── manual_tecnico.md  # Manual técnico
-└── index.html            # Página principal
+```sh
+git clone https://github.com/grandoghp/ABP-alimentacion.git
+cd ABP-alimentacion
+python -m http.server 8000
 ```
 
-## 📚 Documentación
+Abre `http://localhost:8000`. Necesitas un navegador con JavaScript e IndexedDB. No hay instalación de paquetes ni compilación.
 
-El proyecto incluye documentación detallada para facilitar su uso y mantenimiento:
+1. Explora las calculadoras de la página principal.
+2. Crea una cuenta de prueba con datos ficticios en `login.html`.
+3. Guarda un cálculo y consulta el perfil en `perfil.html`.
+4. Recarga la página para comprobar la persistencia local.
 
-- **[Manual de Usuario](docs/manual_usuario.md)**: Guía completa para usuarios finales
-- **[Manual Técnico](docs/manual_tecnico.md)**: Documentación para desarrolladores y personal técnico
+## Cómo está construido
 
-## 🚀 Instalación y Uso
+| Parte | Ubicación | Responsabilidad |
+| --- | --- | --- |
+| Páginas | `index.html`, `login.html`, `perfil.html` | Navegación y formularios |
+| Persistencia | `js/database.js` | Usuarios y registros en IndexedDB |
+| Sesión de demostración | `js/auth.js` | Formularios y estado local de sesión |
+| Calculadoras | `js/calculadoras.js`, `js/main.js` | Cálculos e integración con el historial |
+| Presentación | `css/`, `img/`, `font/` | Estilos y recursos visuales |
 
-1. Clona este repositorio:
-   ```bash
-   git clone https:/grandoghp/github.com//ABP-alimentacion.git
-   ```
+IndexedDB y localStorage funcionan en el navegador; el proyecto no tiene un servidor de autenticación ni una base de datos compartida.
 
-2. Abre `index.html` en tu navegador web
+## Documentación
 
-3. No se requieren dependencias adicionales para el funcionamiento básico
+- [Manual de usuario](docs/manual_usuario.md)
+- [Manual técnico](docs/manual_tecnico.md)
 
-## 💻 Requisitos del Sistema
+## Alcance y próximos pasos
 
-- **Navegadores compatibles**: Chrome (v80+), Firefox (v75+), Safari (v13+), Edge (v80+)
-- **Dispositivos**: Compatible con ordenadores, tablets y smartphones
-- **JavaScript**: Debe estar habilitado en el navegador
+Es un prototipo educativo. Los cálculos son estimaciones y no sustituyen una valoración profesional. El registro guarda contraseñas sin cifrar en IndexedDB: usa datos ficticios y no reutilices contraseñas personales. Una versión con usuarios reales requiere autenticación y almacenamiento en un servidor.
 
-## 🤝 Contribución
-
-Si deseas contribuir al proyecto:
-
-1. Haz un Fork del repositorio
-2. Crea una nueva rama para tus cambios:
-   ```bash
-   git checkout -b feature/nueva-funcionalidad
-   ```
-3. Realiza tus cambios y haz commit:
-   ```bash
-   git commit -m "Añadir nueva funcionalidad"
-   ```
-4. Envía un Pull Request con tus mejoras
-
-## 📄 Licencia
-
-Este proyecto está bajo la Licencia MIT - ver el archivo LICENSE para más detalles.
-
-## 📞 Contacto
-
-Para más información o consultas sobre el proyecto, por favor contacta a través de las redes sociales o formulario de contacto en la aplicación.
-
----
-
-<p align="center">
-  © 2025 BodyRun - Tu meta en segundos. Todos los derechos reservados.
-</p>
+Las imágenes de `img/` son recursos del sitio; no se presentan como capturas de una aplicación desplegada. El repositorio no incluye actualmente un archivo de licencia.
